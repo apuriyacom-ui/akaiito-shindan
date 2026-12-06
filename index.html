@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>彼と私の相性診断｜赤い糸診断</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+      :root{
+        --bg0:#150826; --bg1:#1a0b30; --bg2:#2e1653;
+        --gold:#c9a227; --gold-l:#e8c96a; --gold-x:#ffd968;
+        --ink:#f3eafd; --ink-dim:#cdbcf0; --ink-mute:#a98fd6;
+        --card:#241145; --card2:#2c1854; --line:#c9a22755;
+        --accent:#ff8fb2;
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; color:var(--ink);
+        font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+        background:
+          radial-gradient(2px 2px at 12% 6%, #ffffff99 50%, transparent 51%),
+          radial-gradient(2px 2px at 84% 14%, #ffe9a899 50%, transparent 51%),
+          radial-gradient(1.6px 1.6px at 64% 4%, #ffffff77 50%, transparent 51%),
+          radial-gradient(2px 2px at 30% 22%, #ffffff55 50%, transparent 51%),
+          radial-gradient(ellipse 120% 34% at 50% -6%, #53308a 0%, transparent 62%),
+          linear-gradient(170deg, var(--bg2) 0%, var(--bg1) 34%, var(--bg0) 100%);
+        background-attachment:fixed;
+        min-height:100vh;
+      }
+      button{ font-family:inherit; cursor:pointer; }
+      button, [role="button"]{ min-height:44px; }
+      .wrap{ max-width:640px; margin:0 auto; padding:0 16px 56px; }
+      .screen{ display:none; }
+      .screen.on{ display:block; animation:fadein .35s ease; }
+      @keyframes fadein{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
+      @media (prefers-reduced-motion: reduce){ .screen.on{ animation:none; } }
+
+      /* ---------- トップ ---------- */
+      .brand{ text-align:center; color:var(--gold-l); letter-spacing:.55em; text-indent:.55em; font-size:13px; font-family:"Shippori Mincho B1",serif; padding-top:30px; }
+      h1.hero{
+        text-align:center; font-family:"Shippori Mincho B1",serif; font-weight:800;
+        font-size:clamp(30px,8.4vw,44px); letter-spacing:.06em; line-height:1.35;
+        margin:14px 0 4px; color:#fdf8ec; text-shadow:0 0 26px #b98a1e55;
+      }
+      .hero-sub{ text-align:center; color:var(--ink-dim); font-size:15px; line-height:1.9; margin:10px 6px 0; }
+      .rule{ display:flex; align-items:center; gap:14px; margin:20px 34px 0; }
+      .rule::before,.rule::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+      .rule span{ color:var(--gold-l); font-size:15px; letter-spacing:.4em; text-indent:.4em; }
+      .flow{ margin-top:26px; display:grid; gap:12px; }
+      .step{
+        background:linear-gradient(180deg,var(--card2),var(--card));
+        border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+        display:flex; gap:14px; align-items:flex-start;
+      }
+      .step .no{
+        flex:0 0 auto; width:40px; height:40px; border-radius:50%;
+        border:1.5px solid var(--gold); color:var(--gold-x);
+        display:flex; align-items:center; justify-content:center;
+        font-family:"Shippori Mincho B1",serif; font-size:19px; font-weight:700;
+      }
+      .step h3{ margin:2px 0 4px; font-size:17px; letter-spacing:.04em; color:#fdf8ec; }
+      .step p{ margin:0; font-size:14px; line-height:1.8; color:var(--ink-dim); }
+      .cta-main{
+        display:block; width:100%; margin-top:26px; padding:18px 16px;
+        border:none; border-radius:999px;
+        background:linear-gradient(90deg,#a8801c,var(--gold-l) 55%,#a8801c);
+        color:#2a1a05; font-size:19px; font-weight:900; letter-spacing:.08em;
+        box-shadow:0 6px 22px #c9a22744;
+      }
+      .cta-main small{ display:block; font-size:12.5px; font-weight:700; letter-spacing:.05em; margin-top:3px; opacity:.75; }
+      .cta-sub{
+        display:block; width:100%; margin-top:12px; padding:14px 16px;
+        background:transparent; border:1.5px solid var(--gold); border-radius:999px;
+        color:var(--gold-l); font-size:16px; font-weight:700; letter-spacing:.06em;
+      }
+      .note-box{ margin-top:22px; font-size:12.5px; line-height:1.9; color:var(--ink-mute); text-align:center; padding:0 8px; }
+
+      /* ---------- 図鑑 ---------- */
+      .sec-title{ font-family:"Shippori Mincho B1",serif; font-size:22px; color:var(--gold-x); letter-spacing:.14em; margin:38px 0 6px; display:flex; align-items:center; gap:12px; }
+      .sec-title::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,#c9a227aa,transparent); }
+      .sec-lead{ font-size:13.5px; color:var(--ink-dim); line-height:1.85; margin:0 0 14px; }
+      .zukan{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+      .zukan button{
+        text-align:left; background:#ffffff10; border:1px solid #c9a22733; border-radius:10px;
+        padding:11px 12px; color:var(--ink); min-height:56px;
+      }
+      .zukan .zn{ font-size:15px; font-weight:700; line-height:1.45; }
+      .zukan .zc{ font-size:11px; color:var(--gold-l); letter-spacing:.28em; margin-top:2px; }
+
+      /* ---------- 質問 ---------- */
+      .q-head{ padding-top:26px; }
+      .q-who{ text-align:center; font-size:14px; color:var(--gold-l); letter-spacing:.22em; font-weight:700; }
+      .q-count{ text-align:center; font-family:"Shippori Mincho B1",serif; font-size:15px; color:var(--ink-dim); margin-top:8px; letter-spacing:.2em; }
+      .q-count b{ color:#fdf8ec; font-size:22px; }
+      .bar{ height:8px; border-radius:99px; background:#3a2560; margin:14px 4px 0; overflow:hidden; }
+      .bar i{ display:block; height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-x)); border-radius:99px; transition:width .3s ease; }
+      .q-card{
+        margin-top:22px; background:linear-gradient(180deg,var(--card2),var(--card));
+        border:1px solid var(--line); border-radius:16px; padding:26px 20px 22px;
+      }
+      .q-text{ font-size:19px; line-height:1.75; font-weight:700; color:#fdf8ec; margin:0 0 20px; }
+      .choice{
+        display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left;
+        background:#ffffff0d; border:1.5px solid #c9a22744; border-radius:12px;
+        padding:16px 15px; margin-top:12px; color:var(--ink); font-size:16px; line-height:1.65;
+      }
+      .choice .ab{
+        flex:0 0 auto; width:30px; height:30px; border-radius:50%; margin-top:1px;
+        background:var(--gold); color:#2a1a05; font-weight:900; font-size:16px;
+        display:flex; align-items:center; justify-content:center;
+      }
+      .choice:active{ background:#c9a22733; }
+      .choice.picked{ background:#c9a22740; border-color:var(--gold-l); }
+      .q-nav{ display:flex; justify-content:space-between; align-items:center; margin-top:18px; }
+      .q-back{
+        background:transparent; border:1px solid #c9a22766; color:var(--ink-dim);
+        border-radius:999px; padding:10px 20px; font-size:14px; font-weight:700;
+      }
+      .q-back:disabled{ opacity:.35; }
+      .q-hint{ font-size:12px; color:var(--ink-mute); }
+
+      /* ---------- 彼のタイプ判明 ---------- */
+      .reveal{
+        margin-top:22px; text-align:center;
+        background:linear-gradient(180deg,var(--card2),var(--card));
+        border:1.5px solid var(--gold); border-radius:16px; padding:28px 20px 24px;
+      }
+      .rv-label{ font-size:13px; color:var(--ink-dim); letter-spacing:.34em; text-indent:.34em; }
+      .rv-name{ font-family:"Shippori Mincho B1",serif; font-weight:800; font-size:clamp(28px,8vw,40px); color:#fdf8ec; margin:10px 0 4px; line-height:1.3; text-shadow:0 0 22px #b98a1e66; }
+      .rv-code{ font-size:16px; letter-spacing:.7em; text-indent:.7em; color:var(--gold-l); font-weight:900; }
+      .rv-kw{ margin-top:10px; font-size:13px; color:var(--ink-dim); letter-spacing:.1em; }
+      .rv-text{ margin:16px 0 0; font-size:14.5px; line-height:1.9; color:#efe6ff; text-align:left; }
+      .pr-off{
+        display:flex; align-items:center; justify-content:center; width:100%; min-height:48px;
+        border-radius:999px; font-weight:900; font-size:15px; letter-spacing:.05em;
+        background:#ffffff14; color:var(--ink-mute); border:1.5px dashed #c9a22777; padding:12px 14px; text-align:center;
+      }
+      .axcmp{ display:flex; align-items:center; gap:8px; padding:10px 2px; border-bottom:1px solid #c9a2272e; font-size:13.5px; }
+      .axcmp .ax{ flex:0 0 30%; color:var(--ink-dim); line-height:1.45; }
+      .axcmp .vs{ flex:1; line-height:1.6; color:#efe6ff; }
+      .axcmp .vs b{ color:#fdf8ec; }
+      .axcmp .badge{ flex:0 0 auto; font-size:12px; font-weight:900; letter-spacing:.08em; border-radius:99px; padding:4px 11px; }
+      .badge.same{ background:var(--gold); color:#2a1a05; }
+      .badge.diff{ background:transparent; border:1.5px solid var(--gold-l); color:var(--gold-l); }
+
+      /* ---------- 診断書 ---------- */
+      .cert{
+        position:relative; overflow:hidden; margin-top:24px;
+        border-radius:6px; padding:38px 22px 30px;
+        background:
+          radial-gradient(2.4px 2.4px at 9% 6%, #ffffffaa 50%, transparent 51%),
+          radial-gradient(1.8px 1.8px at 24% 58%, #ffe9a8aa 50%, transparent 51%),
+          radial-gradient(2.4px 2.4px at 42% 3%, #ffffff88 50%, transparent 51%),
+          radial-gradient(1.8px 1.8px at 74% 10%, #ffe9a8bb 50%, transparent 51%),
+          radial-gradient(1.8px 1.8px at 90% 44%, #ffffff88 50%, transparent 51%),
+          radial-gradient(1.8px 1.8px at 95% 82%, #ffffff66 50%, transparent 51%),
+          radial-gradient(ellipse 110% 36% at 50% -5%, #53308a 0%, transparent 62%),
+          linear-gradient(165deg, #27134a 0%, #1a0b30 48%, #2e1653 82%, #150826 100%);
+        color:var(--ink);
+      }
+      .cert .frame{ position:absolute; inset:10px; border:2px solid var(--gold); pointer-events:none; }
+      .cert .frame::before{ content:""; position:absolute; inset:5px; border:1px solid #c9a22799; }
+      .cert .frame::after{ content:"✦"; position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:#1d0d38; padding:0 10px; color:var(--gold-l); font-size:17px; }
+      .cert .corner{ position:absolute; color:var(--gold-l); font-size:19px; }
+      .c-tl{ top:16px; left:18px; } .c-tr{ top:16px; right:18px; }
+      .c-bl{ bottom:14px; left:18px; } .c-br{ bottom:14px; right:18px; }
+      .cert .brand2{ text-align:center; color:var(--gold-l); letter-spacing:.5em; text-indent:.5em; font-size:12px; font-family:"Shippori Mincho B1",serif; }
+      .cert h2.ctitle{ text-align:center; font-family:"Shippori Mincho B1",serif; font-weight:800; font-size:clamp(24px,6.6vw,32px); letter-spacing:.1em; margin:10px 0 2px; color:#eccd6d; }
+      .cert .trule{ display:flex; align-items:center; gap:12px; margin:8px 26px 0; }
+      .cert .trule::before,.cert .trule::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+      .cert .trule span{ color:var(--gold-l); font-size:13px; }
+      .cert .meta{ display:flex; justify-content:space-between; gap:8px; margin:16px 2px 0; font-size:12px; color:var(--ink-dim); letter-spacing:.03em; flex-wrap:wrap; }
+      .cert .meta b{ color:#f6efff; font-weight:700; }
+      .type-block{ text-align:center; margin-top:22px; position:relative; padding:0 6px; }
+      .seal{
+        position:absolute; right:0; top:-22px; width:56px; height:56px; border-radius:8px;
+        background:#a31621; color:#fff; font-family:"Shippori Mincho B1",serif; transform:rotate(6deg);
+        display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.25;
+        box-shadow:0 3px 10px #00000088; border:2px solid #ffffff2e;
+      }
+      .seal .s1{ font-size:13px; letter-spacing:.24em; text-indent:.24em; }
+      .seal .s2{ font-size:8px; letter-spacing:.26em; text-indent:.26em; }
+      .seal .s3{ font-size:7px; letter-spacing:.14em; text-indent:.14em; margin-top:2px; }
+      .type-label{ font-size:12px; color:var(--ink-dim); letter-spacing:.34em; text-indent:.34em; }
+      .type-name{ font-family:"Shippori Mincho B1",serif; font-weight:800; font-size:clamp(25px,7vw,36px); letter-spacing:.02em; margin:8px 0 4px; color:#fdf8ec; text-shadow:0 0 22px #b98a1e66; line-height:1.3; }
+      .type-code{ font-size:17px; letter-spacing:.7em; text-indent:.7em; color:var(--gold-l); font-weight:900; }
+      .type-kw{ margin-top:10px; font-size:13px; color:var(--ink-dim); letter-spacing:.1em; }
+      .cert section{ margin-top:28px; }
+      .cert h3.sec{ font-family:"Shippori Mincho B1",serif; font-size:17px; color:var(--gold-x); letter-spacing:.2em; margin:0 0 10px; display:flex; align-items:center; gap:10px; }
+      .cert h3.sec::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,#c9a227aa,transparent); }
+      .axrow{ display:flex; align-items:center; gap:8px; padding:10px 2px; border-bottom:1px solid #c9a2272e; }
+      .axrow .ax{ flex:0 0 34%; color:var(--ink-dim); font-size:13px; line-height:1.45; }
+      .axrow .rs{ flex:0 0 auto; font-weight:900; color:#fdf8ec; font-size:16.5px; letter-spacing:.03em; }
+      .axrow .st{ margin-left:auto; text-align:right; color:var(--gold-l); font-size:12px; white-space:nowrap; }
+      .meter{ display:inline-flex; gap:3px; margin-right:6px; vertical-align:middle; }
+      .meter i{ width:17px; height:7px; border-radius:4px; background:#3a2560; display:block; }
+      .meter i.on{ background:linear-gradient(90deg,var(--gold-l),var(--gold-x)); }
+      .prof .item{ margin-bottom:18px; }
+      .prof .item:last-child{ margin-bottom:0; }
+      .prof .item h4{ font-size:14.5px; color:var(--gold-x); letter-spacing:.1em; margin:0 0 5px; font-family:"Shippori Mincho B1",serif; }
+      .prof .item p{ font-size:14.5px; line-height:1.85; color:#efe6ff; margin:0; }
+      .hitokoto{ border:1.5px solid var(--gold); border-radius:12px; padding:18px 16px 15px; text-align:center; background:linear-gradient(180deg,#c9a22714,#c9a22705); }
+      .hitokoto .q{ font-family:"Shippori Mincho B1",serif; font-size:19px; color:#fdf8ec; letter-spacing:.03em; line-height:1.55; }
+      .hitokoto .a{ font-size:13px; color:var(--ink-dim); margin-top:8px; line-height:1.7; }
+      .aisho{ text-align:center; border:1.5px solid var(--gold); border-radius:12px; padding:18px 14px 15px; background:linear-gradient(180deg,#c9a2271c,#c9a22706); }
+      .aisho .pair{ font-size:14px; line-height:1.8; color:#efe6ff; }
+      .aisho .pair b{ font-family:"Shippori Mincho B1",serif; font-size:16.5px; color:#fdf8ec; }
+      .aisho .pct{ font-family:"Shippori Mincho B1",serif; font-weight:800; font-size:52px; color:var(--gold-x); line-height:1.15; text-shadow:0 0 24px #b98a1e66; }
+      .aisho .pct small{ font-size:24px; }
+      .aisho .band{ font-size:13px; color:var(--ink-dim); line-height:1.75; margin-top:6px; }
+      .cert footer{ margin-top:28px; }
+      .issuer{ display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid #c9a22755; padding-top:12px; }
+      .issuer .from{ font-size:12px; color:var(--ink-dim); letter-spacing:.06em; line-height:1.7; }
+      .issuer .from b{ color:#f6efff; font-family:"Shippori Mincho B1",serif; font-size:15px; letter-spacing:.1em; }
+      .issuer .moon{ font-size:26px; color:var(--gold-l); }
+      .cert .cnote{ margin-top:10px; font-size:10.5px; color:var(--ink-mute); line-height:1.7; }
+
+      /* ---------- 結果画面の操作 ---------- */
+      .actions{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+      .actions button{
+        border-radius:12px; padding:14px 10px; font-size:15.5px; font-weight:900; letter-spacing:.04em;
+        border:1.5px solid var(--gold); background:#ffffff10; color:var(--gold-l);
+      }
+      .actions button.primary{ background:linear-gradient(90deg,#a8801c,var(--gold-l) 55%,#a8801c); color:#2a1a05; border:none; }
+      .actions button.wide{ grid-column:1 / -1; }
+      .toast{
+        position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px);
+        background:#2c1854; border:1px solid var(--gold); color:#fdf8ec; font-size:14px; font-weight:700;
+        padding:12px 22px; border-radius:999px; opacity:0; pointer-events:none; transition:.3s ease; z-index:50;
+        box-shadow:0 8px 26px #000a; max-width:88vw; text-align:center;
+      }
+      .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+      .selfcta{
+        margin-top:22px; border:1.5px dashed var(--gold); border-radius:14px; padding:20px 18px; text-align:center;
+        background:#c9a22710;
+      }
+      .selfcta h3{ margin:0 0 6px; font-family:"Shippori Mincho B1",serif; font-size:19px; color:#fdf8ec; letter-spacing:.06em; }
+      .selfcta p{ margin:0 0 14px; font-size:13.5px; color:var(--ink-dim); line-height:1.85; }
+      .breakdown{ margin-top:20px; background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:14px; padding:18px; }
+      .breakdown h3{ margin:0 0 10px; font-family:"Shippori Mincho B1",serif; font-size:17px; color:var(--gold-x); letter-spacing:.12em; }
+      .bd-row{ display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid #c9a22722; font-size:13.5px; line-height:1.6; }
+      .bd-row:last-child{ border-bottom:none; }
+      .bd-row .l{ color:var(--ink-dim); }
+      .bd-row .r{ font-weight:900; color:#fdf8ec; white-space:nowrap; }
+      .bd-row .r.plus{ color:var(--gold-x); }
+      .bd-row .r.minus{ color:var(--accent); }
+      .guide{ margin-top:16px; font-size:13.5px; line-height:1.9; color:var(--ink-dim); border-left:3px solid var(--gold); padding:4px 0 4px 14px; }
+
+      /* ---------- 収益化導線 ---------- */
+      .pr{ margin-top:30px; }
+      .pr .pr-tag{ display:inline-block; font-size:11px; font-weight:900; letter-spacing:.2em; color:#2a1a05; background:var(--gold-l); border-radius:4px; padding:3px 9px; }
+      .pr h3{ font-family:"Shippori Mincho B1",serif; font-size:20px; color:#fdf8ec; letter-spacing:.05em; margin:12px 0 6px; line-height:1.5; }
+      .pr .lead{ font-size:13.5px; color:var(--ink-dim); line-height:1.9; margin:0 0 14px; }
+      .pr-cards{ display:grid; gap:12px; }
+      .pr-card{ background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:14px; padding:18px; }
+      .pr-card h4{ margin:0 0 5px; font-size:17px; color:var(--gold-x); letter-spacing:.05em; }
+      .pr-card p{ margin:0 0 13px; font-size:13.5px; color:var(--ink-dim); line-height:1.85; }
+      .pr-card a{
+        display:flex; align-items:center; justify-content:center; min-height:48px;
+        border-radius:999px; text-decoration:none; font-weight:900; font-size:15.5px; letter-spacing:.05em;
+        background:linear-gradient(90deg,#a8801c,var(--gold-l) 55%,#a8801c); color:#2a1a05; padding:12px 14px; text-align:center;
+      }
+      .pr .fine{ font-size:11px; color:var(--ink-mute); line-height:1.8; margin-top:12px; }
+      .again{ display:block; margin:28px auto 0; background:transparent; border:none; color:var(--ink-mute); font-size:14px; text-decoration:underline; padding:12px 20px; }
+      .backlink{ display:inline-block; margin-top:22px; background:transparent; border:1px solid #c9a22766; color:var(--ink-dim); border-radius:999px; padding:10px 22px; font-size:14px; font-weight:700; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ===== トップ ===== -->
+      <div class="screen on" id="scr-top">
+        <div class="brand">彼 の 本 音 図 鑑</div>
+        <h1 class="hero">彼と私の<br />相性診断</h1>
+        <p style="text-align:center;font-family:'Shippori Mincho B1',serif;color:var(--gold-l);letter-spacing:.14em;font-size:clamp(14px,4.2vw,18px);margin:8px 0 0;">〜 彼の本音タイプで読む「赤い糸度」 〜</p>
+        <div class="rule"><span>✦ ☾ ✦</span></div>
+        <p class="hero-sub">
+          まず彼のタイプを診断して、次に自分のタイプと合わせると、<br />
+          二人の相性「赤い糸度」が分かります。
+        </p>
+
+        <div class="flow">
+          <div class="step">
+            <div class="no">1</div>
+            <div>
+              <h3>ステップ1：彼のタイプを診断</h3>
+              <p>彼の「普段の様子」で15問に答えます。各質問はA・Bの2択で、この選択肢は彼の傾向を「本音の出し方」「心の距離」「好きの届け方」「恋の捉え方」「すれ違いの整え方」の5つの軸で測るためのもの。まず彼のタイプ（全32タイプ）が判明します。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="no">2</div>
+            <div>
+              <h3>ステップ2：あなたのタイプを診断</h3>
+              <p>続けて、同じ15問に「自分の普段の様子」で答えます。彼のタイプとあなたのタイプ、2つがそろって初めて相性が読めます。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="no">3</div>
+            <div>
+              <h3>二人の相性「赤い糸度」と診断書</h3>
+              <p>5つの軸の一致・違いから二人の相性を算出し、診断書として発行します。診断書は画像で保存して、SNSでシェアできます。</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="cta-main" id="btn-start">相性診断をはじめる<small>ステップ1：彼の15問からスタート／登録不要・無料</small></button>
+
+        <p class="note-box">
+          ※占いはエンターテインメントです。結果は彼の性格や気持ちを決めつけるものではなく、「そういう傾向が見えるかもしれない」という目安としてお楽しみください。
+        </p>
+
+        <h2 class="sec-title">32タイプ図鑑</h2>
+        <p class="sec-lead">診断で出会える全32タイプです。気になるタイプを押すと、そのタイプの本音の特徴が見られます。</p>
+        <div class="zukan" id="zukan"></div>
+      </div>
+
+      <!-- ===== 図鑑詳細 ===== -->
+      <div class="screen" id="scr-type">
+        <button class="backlink" id="btn-type-back">← トップへ戻る</button>
+        <div class="cert" id="type-cert"></div>
+      </div>
+
+      <!-- ===== ステップ1結果：彼のタイプ判明 ===== -->
+      <div class="screen" id="scr-his">
+        <div class="q-head">
+          <div class="q-who">ス テ ッ プ 1 の 結 果</div>
+        </div>
+        <div class="reveal">
+          <div class="rv-label">彼 の タ イ プ は</div>
+          <div class="rv-name" id="rv-name"></div>
+          <div class="rv-code" id="rv-code"></div>
+          <div class="rv-kw" id="rv-kw"></div>
+          <p class="rv-text" id="rv-text"></p>
+        </div>
+        <button class="cta-main" id="btn-to-self">次へ：あなたのタイプを診断する<small>あと15問で、二人の相性「赤い糸度」が出ます</small></button>
+        <button class="cta-sub" id="btn-his-only">彼のタイプだけ見る（診断書を表示）</button>
+        <p class="note-box">彼のタイプだけでも診断書の発行・保存・シェアはできますが、おすすめはこのまま相性診断まで進むことです。</p>
+      </div>
+
+      <!-- ===== 質問 ===== -->
+      <div class="screen" id="scr-quiz">
+        <div class="q-head">
+          <div class="q-who" id="q-who">彼 の 診 断</div>
+          <div class="q-count">Q<b id="q-num">1</b> / 15</div>
+          <div class="bar"><i id="q-bar" style="width:6.6%"></i></div>
+        </div>
+        <div class="q-card">
+          <p class="q-text" id="q-text"></p>
+          <button class="choice" id="q-a"><span class="ab">A</span><span id="q-a-text"></span></button>
+          <button class="choice" id="q-b"><span class="ab">B</span><span id="q-b-text"></span></button>
+        </div>
+        <div class="q-nav">
+          <button class="q-back" id="q-back">← もどる</button>
+          <span class="q-hint">直感で選ぶのがおすすめです</span>
+        </div>
+      </div>
+
+      <!-- ===== 結果 ===== -->
+      <div class="screen" id="scr-result">
+        <div class="cert" id="cert"></div>
+
+        <div class="actions">
+          <button class="primary" id="btn-save">画像で保存</button>
+          <button id="btn-share">シェアする</button>
+          <button id="btn-x">Xでポスト</button>
+          <button id="btn-line">LINEで送る</button>
+          <button class="wide" id="btn-copy">結果テキストをコピー</button>
+        </div>
+
+        <div class="selfcta" id="self-cta">
+          <h3>二人の「赤い糸度」も見てみませんか？</h3>
+          <p>同じ15の質問に、今度は「自分の普段の様子」で答えてください。彼のタイプ × あなたのタイプで、二人の相性が分かります。</p>
+          <button class="cta-main" id="btn-self" style="margin-top:0">自分のタイプを診断する</button>
+        </div>
+
+        <div id="aisho-detail"></div>
+
+        <div class="pr" id="pr-block" style="display:none">
+          <span class="pr-tag">PR</span>
+          <h3>二人のこれから、もっと深く知りたい方へ</h3>
+          <p class="lead">この診断で見えるのは、二人の「傾向」と「合いやすい場所」まで。いまの彼の気持ちの核心や、二人のこれからを具体的に知りたいときは、恋愛相談の実績が豊富なプロの占い師に電話で相談する方法もあります。</p>
+          <div class="pr-cards">
+            <div class="pr-card">
+              <h4>電話占いヴェルニ</h4>
+              <p>在籍占い師が多く、恋愛相談の実績が豊富な電話占い。初めての方向けの無料特典が用意されています。</p>
+              <button class="pr-off" type="button" disabled>初回無料の相談窓口（近日公開）</button>
+            </div>
+            <div class="pr-card">
+              <h4>電話占いウィル</h4>
+              <p>鑑定の分かりやすさに定評のある電話占い。彼の気持ちや相性を、具体的な言葉で相談できます。</p>
+              <button class="pr-off" type="button" disabled>初回無料の相談窓口（近日公開）</button>
+            </div>
+          </div>
+          <p class="fine">※相談窓口へのリンクは近日公開予定です。本ページの診断は無料・登録不要で、占い結果はエンターテインメントとしてお楽しみください。</p>
+        </div>
+
+        <button class="again" id="btn-again">最初から診断し直す</button>
+      </div>
+
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+    "use strict";
+    var DIAG_URL = "https://apuriyacom-ui.github.io/akaiito-shindan/";
+
+    /* 5つの軸：letters[0]=A側の選択肢が指す傾向 */
+    var AXES = [
+      { name:"本音の出し方", letters:["D","R"], words:{ D:"あらわす", R:"しまい込む" } },
+      { name:"心の距離", letters:["C","F"], words:{ C:"寄り添う", F:"風通しよく" } },
+      { name:"好きの届け方", letters:["W","A"], words:{ W:"言葉", A:"行動" } },
+      { name:"恋の捉え方", letters:["P","S"], words:{ P:"現実", S:"ロマン" } },
+      { name:"すれ違いの整え方", letters:["B","H"], words:{ B:"歩み寄る", H:"抱えて整える" } }
+    ];
+
+    /* 15の質問（彼版／自分版）。axis=軸番号、a/b=選んだときに加点される文字 */
+    var QUESTIONS = [
+      { axis:0, a:"D", b:"R",
+        he:{ q:"嬉しいことがあった日、彼はどんな様子ですか？", A:"表情に出たり、すぐに話したりする", B:"少し照れた様子で、後からぽつりと話す" },
+        me:{ q:"嬉しいことがあった日、あなたはどんな様子ですか？", A:"表情に出たり、すぐに話したりする", B:"少し照れた様子で、後からぽつりと話す" } },
+      { axis:1, a:"C", b:"F",
+        he:{ q:"好きな人とは、休日をどう過ごしたいタイプですか？", A:"なるべく一緒にいて、日常も共有したい", B:"会う時間も大切にしつつ、自分の予定も守りたい" },
+        me:{ q:"好きな人とは、休日をどう過ごしたいですか？", A:"なるべく一緒にいて、日常も共有したい", B:"会う時間も大切にしつつ、自分の予定も守りたい" } },
+      { axis:2, a:"W", b:"A",
+        he:{ q:"好意を伝えるとき、彼はどちらが得意そうですか？", A:"言葉で気持ちをはっきり伝える", B:"手伝ったり、物を渡したりして行動で示す" },
+        me:{ q:"好意を伝えるとき、あなたはどちらが得意ですか？", A:"言葉で気持ちをはっきり伝える", B:"手伝ったり、物を渡したりして行動で示す" } },
+      { axis:3, a:"P", b:"S",
+        he:{ q:"デートを決めるとき、彼が重視しそうなのはどちらですか？", A:"行きやすさ、予算、混雑具合などの現実的な条件", B:"雰囲気、特別感、思い出に残るかどうか" },
+        me:{ q:"デートを決めるとき、あなたが重視するのはどちらですか？", A:"行きやすさ、予算、混雑具合などの現実的な条件", B:"雰囲気、特別感、思い出に残るかどうか" } },
+      { axis:0, a:"D", b:"R",
+        he:{ q:"少し不満があるとき、彼はどうしそうですか？", A:"我慢しすぎず、言葉にして伝えようとする", B:"まず一人で考え、気持ちが落ち着いてから話す" },
+        me:{ q:"少し不満があるとき、あなたはどうしますか？", A:"我慢しすぎず、言葉にして伝えようとする", B:"まず一人で考え、気持ちが落ち着いてから話す" } },
+      { axis:1, a:"C", b:"F",
+        he:{ q:"連絡のペースはどちらに近いですか？", A:"用事がなくても、こまめに近況を送り合いたい", B:"連絡は必要なとき中心で、間が空いても平気" },
+        me:{ q:"連絡のペースはどちらに近いですか？", A:"用事がなくても、こまめに近況を送り合いたい", B:"連絡は必要なとき中心で、間が空いても平気" } },
+      { axis:2, a:"W", b:"A",
+        he:{ q:"あなたの体調が悪いと知ったら、彼はどうしそうですか？", A:"心配の言葉を何度もかけ、声を聞きたがる", B:"薬や食べ物を届けるなど、実際に動いて支える" },
+        me:{ q:"彼の体調が悪いと知ったら、あなたはどうしますか？", A:"心配の言葉を何度もかけ、声を聞きたがる", B:"薬や食べ物を届けるなど、実際に動いて支える" } },
+      { axis:3, a:"P", b:"S",
+        he:{ q:"二人の将来を考えるとき、彼はどちらを大切にしそうですか？", A:"仕事や生活の見通しなど、土台が安定すること", B:"一緒に夢を描いたり、特別な時間を増やすこと" },
+        me:{ q:"二人の将来を考えるとき、あなたはどちらを大切にしますか？", A:"仕事や生活の見通しなど、土台が安定すること", B:"一緒に夢を描いたり、特別な時間を増やすこと" } },
+      { axis:0, a:"D", b:"R",
+        he:{ q:"好きな人の前での彼はどちらですか？", A:"冗談や好意が表情に出て、分かりやすい", B:"普段通りを装うけれど、さりげない優しさが増える" },
+        me:{ q:"好きな人の前でのあなたはどちらですか？", A:"冗談や好意が表情に出て、分かりやすい", B:"普段通りを装うけれど、さりげない優しさが増える" } },
+      { axis:1, a:"C", b:"F",
+        he:{ q:"忙しい時期の彼は、恋愛との距離をどう取りそうですか？", A:"短時間でも会ったり連絡したりしてつながりを保つ", B:"忙しさが落ち着くまで、自分のペースを優先する" },
+        me:{ q:"忙しい時期、あなたは恋愛との距離をどう取りますか？", A:"短時間でも会ったり連絡したりしてつながりを保つ", B:"忙しさが落ち着くまで、自分のペースを優先する" } },
+      { axis:2, a:"W", b:"A",
+        he:{ q:"記念日や誕生日には、どちらで喜ばせそうですか？", A:"手紙やメッセージなど、気持ちのこもった言葉", B:"相手が欲しかった物や、役立つプレゼント" },
+        me:{ q:"記念日や誕生日には、どちらで喜ばせたいですか？", A:"手紙やメッセージなど、気持ちのこもった言葉", B:"相手が欲しかった物や、役立つプレゼント" } },
+      { axis:3, a:"P", b:"S",
+        he:{ q:"恋を実らせるために、彼が信じていそうなのはどちらですか？", A:"誠実な行動を積み重ね、安心できる関係を作ること", B:"タイミングや縁を大切にし、心が動く瞬間を逃さないこと" },
+        me:{ q:"恋を実らせるために、あなたが信じているのはどちらですか？", A:"誠実な行動を積み重ね、安心できる関係を作ること", B:"タイミングや縁を大切にし、心が動く瞬間を逃さないこと" } },
+      { axis:4, a:"B", b:"H",
+        he:{ q:"小さな違和感や、言いづらいことに気づいたとき、彼はどうしそうですか？", A:"その場か近いうちに話題にして、二人で確かめようとする", B:"まず自分の中で整理し、時間を置いてから必要なら話す" },
+        me:{ q:"小さな違和感や、言いづらいことに気づいたとき、あなたはどうしますか？", A:"その場か近いうちに話題にして、二人で確かめようとする", B:"まず自分の中で整理し、時間を置いてから必要なら話す" } },
+      { axis:4, a:"B", b:"H",
+        he:{ q:"けんかや気まずい空気になったあと、彼はどちらに近いですか？", A:"先に声をかけたり謝ったりして、関係を元に戻そうとする", B:"少し距離を置いて気持ちが落ち着くのを待ち、自然な再開を待つ" },
+        me:{ q:"けんかや気まずい空気になったあと、あなたはどちらに近いですか？", A:"先に声をかけたり謝ったりして、関係を元に戻そうとする", B:"少し距離を置いて気持ちが落ち着くのを待ち、自然な再開を待つ" } },
+      { axis:4, a:"B", b:"H",
+        he:{ q:"あなたが落ち込んだり怒ったりしている様子に気づいたとき、彼はどうしそうですか？", A:"理由を聞いて、どうしたらよいか一緒に考えようとする", B:"干渉しすぎずそばにいて、話したくなるまで待つ" },
+        me:{ q:"彼が落ち込んだり怒ったりしている様子に気づいたとき、あなたはどうしますか？", A:"理由を聞いて、どうしたらよいか一緒に考えようとする", B:"干渉しすぎずそばにいて、話したくなるまで待つ" } }
+    ];
+
+    /* 32タイプ：name / kw=キーワード / honne=本音の特徴 / sign=好きのサイン / ng=地雷・NG / itte=距離を縮める一手 / word=今日の彼への一言 / act=今日の小さなアクション */
+    var TYPES = {
+    "DCWPB":{name:"太陽ライオン",kw:"素直・密着・言葉・現実・歩み寄る",
+      honne:"好きも楽しいも言葉に出しやすく、駆け引きより素直に近づきたいタイプです。一緒にいる時間に安心し、現実的な約束を守ることで信頼を育てます。違和感も小さなうちに確かめ、二人で整えたいと考えます。",
+      sign:"用事がなくても連絡が増え、あなたの予定を覚えて次の約束を具体化します。気になることがあると曖昧にせず聞き、自分の非は素直に認める姿も見られます。",
+      ng:"思わせぶりな態度で試したり、問題を長く放置したりすると疲れやすいです。忙しい彼に即返信を何度も求めることも負担になります。",
+      itte:"彼の言葉に「嬉しい」と素直に返し、困りごとは大きくなる前に短く共有してください。解決方法を一緒に決めるほど、安心して心を開きやすくなります。",
+      word:"今週も無理なくいこうね",act:"彼の予定を一つ聞き、気になることがあれば小さなうちに短く共有する。"},
+    "DCWPH":{name:"朝露のライオン",kw:"素直・密着・言葉・現実・抱えて整える",
+      honne:"気持ちを言葉にしやすく、近くで愛情を確かめたいタイプです。ただし、すれ違いが起きると勢いで結論を出さず、一度気持ちを抱えて整理します。現実的な約束を大切にし、考えがまとまってから誠実に向き合う傾向があります。",
+      sign:"連絡や約束が具体的で、言葉と態度が一致しやすいです。気まずい時間があっても突然投げ出さず、落ち着いた頃に理由や気持ちを丁寧に伝えてくれます。",
+      ng:"感情が高ぶっている場で即答を迫ると、心を閉ざしやすいです。考え中の沈黙を「冷めた」と決めつけたり、何度も催促したりするのは避けたいところです。",
+      itte:"「落ち着いたら話したい」と伝え、考える時間を安心して渡してください。後から出てきた彼の言葉を丁寧に受け止めることが、信頼を深める近道になります。",
+      word:"今週もあなたのペースでね",act:"応援の言葉を送り、返事や結論を急かさない余白を添える。"},
+    "DCWSB":{name:"月夜の詩人オオカミ",kw:"素直・密着・言葉・ロマン・歩み寄る",
+      honne:"好きな気持ちを言葉で届けたくなる、情熱的でロマンチックなタイプです。二人だけの物語や思い出を大切にし、違和感があるときも早めに言葉を交わして心の温度を確かめたい傾向があります。",
+      sign:"少し大げさなくらい褒めたり、未来の話や記念日を意識した言葉が増えたりします。不安なことがあると、あなたの気持ちを直接聞いて安心しようとする姿も見られます。",
+      ng:"ロマンチックな言葉を冷たくあしらったり、夢のある話を現実的でないと切り捨てたりすると傷つきやすいです。問題を曖昧にしたまま距離を置くことも不安を招きます。",
+      itte:"彼からの言葉には具体的に感想を返し、「その日が楽しみ」と未来を膨らませてください。気になることも短く早めに共有すると、物語のような関係を一緒に育てやすくなります。",
+      word:"今週も素敵な日になりますように",act:"少し詩的な挨拶に、今週楽しみにしたい小さなことを一つ添える。"},
+    "DCWSH":{name:"星影の詩人オオカミ",kw:"素直・密着・言葉・ロマン・抱えて整える",
+      honne:"言葉で愛情を届けたいロマンチックなタイプですが、心が大きく揺れたときは気持ちを内側に抱え、表現を選ぶ時間を持ちます。普段の明るさの奥に、関係を大切にしたい慎重さも隠れています。",
+      sign:"褒め言葉や未来の話が増え、あなたの反応をよく見ています。すれ違ったあとは、少し時間を置いてから、詩的な言葉や丁寧なメッセージで気持ちを届け直すことがあります。",
+      ng:"彼の言葉を笑って流したり、考えている最中に結論を急がせたりすると傷つきやすいです。沈黙の理由を問い詰めるより、待つ余白が必要です。",
+      itte:"「あなたの言葉を大切に聞きたい」と伝え、返事を急かさないでください。時間をかけて選ばれた言葉には、具体的な感想を返すと心がほどけやすくなります。",
+      word:"あなたの言葉、今週も楽しみにしてるね",act:"彼が言葉を選ぶ時間を尊重しながら、静かに期待を伝える。"},
+    "DCAPB":{name:"大地のクマ",kw:"素直・密着・行動・現実・歩み寄る",
+      honne:"気持ちは比較的素直ですが、言葉より行動で安心感を作るタイプです。近くで支え、困ったときに頼れる存在でいたいと考えます。違和感も早めに行動や会話で確かめ、生活の中で関係を整えたい傾向があります。",
+      sign:"送り迎え、荷物持ち、体調への気遣いなど、面倒なことを自然に引き受けます。不満があれば我慢を重ねすぎず、直してほしい点を具体的に伝えることもあります。",
+      ng:"してもらうことを当たり前として感謝が薄れると、不満がたまりやすいです。問題を察してほしいだけの態度や、他の男性との過度な親しさも不安を招きます。",
+      itte:"行動の一つひとつに気づき、「助かった」「頼りになる」と言葉で伝えてください。困りごとは早めに具体的に共有すると、彼も支え方を選びやすくなります。",
+      word:"無理しないでね、応援してる",act:"体調や仕事を気づかい、困りごとは具体的に早めに伝える。"},
+    "DCAPH":{name:"山懐のクマ",kw:"素直・密着・行動・現実・抱えて整える",
+      honne:"近くで支えたい気持ちが強く、行動で愛情を示すタイプです。普段は頼りがいがありますが、すれ違いの場面では気持ちを一度抱え、落ち着いてから向き合います。生活面まで含めて相手を大切にしたい傾向があります。",
+      sign:"体調や帰り道を気にかけ、必要なものを届けるなど実際に動きます。気まずいときも急に冷たくなるのではなく、時間を置いてから行動で仲直りのきっかけを作ることがあります。",
+      ng:"彼の献身を当然視したり、考えている最中に理由を問い詰めたりすると疲れやすいです。感謝の言葉が少ない状態が続くことも、静かな不満につながります。",
+      itte:"小さな行動に具体的に感謝し、話し合いが必要なときは時間を決めて切り出してください。落ち着いた場面で気持ちを伝えると、彼の誠実さが伝わりやすくなります。",
+      word:"いつも支えてくれてありがとう",act:"目立たない行動への感謝を伝え、考える時間も安心して渡す。"},
+    "DCASB":{name:"星屑の演出家キツネ",kw:"素直・密着・行動・ロマン・歩み寄る",
+      honne:"一緒にいる時間を特別な思い出にしたい、行動派でロマンチックなタイプです。好きな相手には積極的に近づき、驚きや楽しさを通して気持ちを届けます。違和感も早めに確かめ、楽しい関係を取り戻したい傾向があります。",
+      sign:"行きたい場所を調べて誘ったり、あなたの好きなものを覚えて用意したりします。気になることがあると、会う機会を作って直接確かめようとすることもあります。",
+      ng:"工夫を「普通でいいのに」と流すと、気持ちがしぼみやすいです。予定を何度も直前に変えたり、問題を曖昧にしたままにしたりすることも大切にされていない感覚につながります。",
+      itte:"彼の提案にはまず「楽しそう」と乗り、感想をしっかり伝えてください。気になる点もデートの余韻が残るうちに優しく共有すると、次の計画を一緒に考えやすくなります。",
+      word:"今週は小さな楽しみを見つけたいね",act:"週の楽しみを一緒に考え、気になる点も明るいうちに共有する。"},
+    "DCASH":{name:"宵祭りのキツネ",kw:"素直・密着・行動・ロマン・抱えて整える",
+      honne:"特別な体験を通して愛情を示す、行動派でロマンチックなタイプです。表向きは軽やかでも、すれ違いが起きると一度気持ちを抱え、どう伝えるかを考えます。楽しい時間の奥に、関係を失いたくない慎重さがあります。",
+      sign:"あなたの好みを覚えた誘い方や、さりげない贈り物が増えます。気まずい時間があっても、気持ちが整理できると、思い出の場所や小さなイベントで関係を温め直そうとします。",
+      ng:"彼の工夫を疑ったり、考えている最中に気持ちを言わせようとしたりすると萎縮しやすいです。サプライズの大小で愛情を比べることも避けたいところです。",
+      itte:"提案や贈り物には嬉しかった理由まで伝えてください。話し合いが必要なときは、楽しい時間を過ごしたあとの落ち着いた場面を選ぶと受け止めやすくなります。",
+      word:"今週も小さな特別を見つけようね",act:"彼の工夫を楽しみにしていると伝え、返事を急かさず余韻を残す。"},
+    "DFWPB":{name:"風の旅人ウマ",kw:"素直・自由・言葉・現実・歩み寄る",
+      honne:"気持ちは率直に伝えたい一方で、束縛されすぎると息苦しくなるタイプです。自分の時間や目標を大切にしながら、現実的に長く続く関係を求めます。違和感は早めに言葉にして、風通しのよい関係を保ちたい傾向があります。",
+      sign:"忙しくても近況を言葉で共有し、あなたの予定も尊重します。問題があれば遠回しにせず、短く率直に確かめるため、関係の修正点が見えやすいです。",
+      ng:"細かな報告を当然のように求めたり、返信間隔だけで愛情を測ったりすると距離を置きたくなることがあります。話し合いが管理のように感じられることも負担です。",
+      itte:"彼の時間を尊重しつつ、会えたときは気持ちをまっすぐ伝えてください。気になることも一つに絞って短く話すと、無理のないペースで信頼が育ちます。",
+      word:"今週も自分のペースでね",act:"彼の予定を尊重し、話したいことは一つに絞って短く伝える。"},
+    "DFWPH":{name:"岬の旅人ウマ",kw:"素直・自由・言葉・現実・抱えて整える",
+      honne:"率直で自由を大切にする一方、気持ちが揺れたときは一度自分の内側で整理するタイプです。現実的な関係を求めながらも、考える時間があることで相手への配慮を保ちます。距離と誠実さの両方を大切にする傾向があります。",
+      sign:"自分の予定を共有し、あなたの自由も尊重します。すれ違ったあとは、少し間を置いてから、具体的で落ち着いた言葉で気持ちや改善点を伝えることがあります。",
+      ng:"行動を細かく確認したり、考える時間を「逃げている」と決めつけたりすると心が離れやすいです。即答を求める話し合いも負担になります。",
+      itte:"話したい内容と希望する時期を先に伝え、彼のペースを尊重してください。落ち着いた短い対話を重ねることで、自由な関係の中にも安心感が生まれます。",
+      word:"落ち着いたら近況を聞かせてね",act:"自由な時間を認め、考える余白のある誘い方をする。"},
+    "DFWSB":{name:"青空のことり",kw:"素直・自由・言葉・ロマン・歩み寄る",
+      honne:"好きな気持ちや夢を軽やかに言葉にし、自由な空気の中で恋を楽しみたいタイプです。ときめきや新鮮さを大切にし、違和感があるときも重く抱え込まず、早めに明るく確かめたい傾向があります。",
+      sign:"楽しかったことをすぐ共有したり、思いついた場所へ気軽に誘ったりします。気になることがあれば冗談まじりに切り出し、あなたの本音を聞こうとすることもあります。",
+      ng:"細かなルールで縛ったり、将来の約束を急いで固めようとしたりすると重く感じやすいです。深刻な確認を何度も繰り返すことも、彼の軽やかさを曇らせます。",
+      itte:"新しい体験に一緒に乗り、感じたことを素直に言葉にしてください。気になる点も明るい雰囲気の中で短く伝えると、楽しさを保ちながら整えやすくなります。",
+      word:"今週は楽しいこと見つけよう",act:"小さな楽しみを共有し、気になることも明るく軽く確かめる。"},
+    "DFWSH":{name:"雲間のことり",kw:"素直・自由・言葉・ロマン・抱えて整える",
+      honne:"夢や好きな気持ちを軽やかに語る一方、心が揺れたときは一度雲間に隠れるように気持ちを整理するタイプです。自由な空気を好みながら、言葉にできる形になった本音を大切に届けたい傾向があります。",
+      sign:"面白い出来事や夢を共有し、あなたを新しい場所へ誘います。気まずい時間があっても、気持ちがほどけると、明るい話題や優しい言葉で自然に関係を戻そうとします。",
+      ng:"一時的に静かになった理由を追及したり、将来の約束を急いで決めたりすると負担に感じやすいです。彼のペースを試すような態度も避けたいところです。",
+      itte:"考える時間を渡しつつ、「話したくなったら聞かせてね」と扉を開けておいてください。戻ってきた彼の言葉を軽やかに受け止めると、安心して本音を話しやすくなります。",
+      word:"今週も雲の向こうで楽しもうね",act:"夢のある挨拶を送り、彼の言葉が戻るペースを待つ。"},
+    "DFAPB":{name:"疾風のチーター",kw:"素直・自由・行動・現実・歩み寄る",
+      honne:"思ったことをはっきり言い、好きな相手のためには素早く動くタイプです。自由を大切にしながらも、必要な場面では頼りがいがあります。すれ違いも先延ばしにせず、具体的な解決策を二人で見つけたい傾向があります。",
+      sign:"困りごとを聞くと方法を考え、実際に手伝います。違和感があるときは率直に伝え、どうすればよくなるかを行動で示そうとする姿が見られます。",
+      ng:"遠回しな言い方や、察してほしいだけの態度は伝わりにくいです。彼の行動を細かく管理しようとすると、自由を奪われたと感じやすくなります。",
+      itte:"してほしいことは具体的に頼み、助けてもらえたら率直に感謝してください。問題も一つずつ短く話し合うと、彼の行動力が関係を前へ進めます。",
+      word:"今週も頼りにしてるね",act:"信頼を伝え、困りごとは具体的に一つだけ相談する。"},
+    "DFAPH":{name:"草原のチーター",kw:"素直・自由・行動・現実・抱えて整える",
+      honne:"行動が早く、気持ちも比較的率直ですが、すれ違いの場面では一度自分のペースを取り戻してから向き合うタイプです。自由と現実的な解決を大切にし、感情の波が落ち着くと具体的に動ける傾向があります。",
+      sign:"必要なときに現れて手伝い、約束したことを実行します。気まずさがあっても、時間を置いてから短い言葉や実用的な行動で関係を整えようとします。",
+      ng:"落ち着く前に理由を細かく聞き出したり、行動範囲を管理したりすると距離を置きやすいです。遠回しな不満も、彼には伝わりにくいことがあります。",
+      itte:"考える時間を認めたうえで、話したい要点を具体的に伝えてください。短く密度のある対話と、約束を守る行動の積み重ねが信頼につながります。",
+      word:"今週も一歩ずつ進もうね",act:"彼の行動力を認め、落ち着いてから話せる場面を用意する。"},
+    "DFASB":{name:"流れ星のネコ",kw:"素直・自由・行動・ロマン・歩み寄る",
+      honne:"気まぐれに見えても、好きな相手には特別な行動で気持ちを示すタイプです。自由な時間とロマンチックな瞬間をどちらも大切にし、すれ違いがあれば早めに小さな接点を作って心の距離を確かめたい傾向があります。",
+      sign:"ふと思い出して連絡したり、あなたの好きそうな場所へ急に誘ったりします。気まずいときも、短いメッセージや小さな贈り物で「気にしている」と伝えることがあります。",
+      ng:"連絡の波を細かく責めたり、毎日同じ距離感を求めたりすると窮屈に感じやすいです。彼のサプライズを疑ってかかることも、気持ちを冷まさせる原因になります。",
+      itte:"会えた日の楽しさを余韻のある言葉で伝えてください。気になることは重く詰め寄らず、次に会う理由を軽く残しながら早めに共有すると心地よく続きます。",
+      word:"今週も気ままにいこうね",act:"彼のペースを肯定し、短いメッセージで小さな接点を作る。"},
+    "DFASH":{name:"月影のネコ",kw:"素直・自由・行動・ロマン・抱えて整える",
+      honne:"自由でつかみどころがなく見えますが、特別な相手には印象的な行動で気持ちを示すタイプです。心が揺れたときは一度自分の影に身を置くように整理し、言葉より先に態度や小さな行動で変化を見せる傾向があります。",
+      sign:"頻度は一定でなくても、あなたのために選んだ場所や物には特別感があります。すれ違ったあとは、少し間を置いてから、思い出に触れる連絡やさりげない誘いで戻ってくることがあります。",
+      ng:"静かになった理由を何度も問い詰めたり、行動を逐一確認したりすると逃げたくなりやすいです。彼の感性を現実的でないと切り捨てることも心を閉ざすきっかけになります。",
+      itte:"考える余白を尊重し、彼が戻ってきたときは素直に喜びを伝えてください。落ち着いたあとに短く本音を共有すると、自由な関係にも確かな信頼が育ちます。",
+      word:"今週はどんな特別に出会えるかな",act:"彼の感性を開く挨拶を送り、静かな時間も否定しない。"}
+    };
+
+var TYPES2 = {
+"RCWPB":{name:"文庫本のフクロウ",kw:"控えめ・密着・言葉・現実・歩み寄る",
+honne:"気持ちをすぐに言葉にするのは得意ではないものの、選んだ言葉には重みがあるタイプです。近くで相手を理解したい気持ちが強く、安心できる関係を現実的に育てます。違和感は早めに静かな対話で確かめたい傾向があります。",
+sign:"あなたの話をよく覚えていて、必要な場面で的確な言葉をかけます。困りごとがあると二人きりの落ち着いた場で相談に乗り、曖昧な点を丁寧にほどこうとします。",
+ng:"大勢の前で気持ちを言わせようとしたり、返事を急かしたりすると心を閉ざしやすいです。問題を感情的にぶつけることも、彼には大きな負担になります。",
+itte:"落ち着いた場で、短くても本音を伝えてください。彼が言葉を選ぶ時間を待ちながら、話し合いの結論を一緒に確認すると安心感が深まります。",
+word:"今週も落ち着いていこうね",act:"穏やかな挨拶を送り、気になることは二人だけの場で短く確かめる。"},
+"RCWPH":{name:"書庫のフクロウ",kw:"控えめ・密着・言葉・現実・抱えて整える",
+honne:"言葉を選ぶ慎重さがあり、気持ちを内側で十分に整理してから伝えるタイプです。近しい相手を深く理解したい気持ちが強く、現実的な安心感を大切にします。すれ違いでも即答より、静かに考える時間を必要とする傾向があります。",
+sign:"あなたの言葉や好みを覚え、必要な場面で的確な助言をします。気まずい時間があっても、気持ちがまとまると手紙や丁寧な言葉で考えを届けることがあります。",
+ng:"沈黙を冷たさと決めつけたり、答えを出すまで何度も催促したりすると距離を置きやすいです。人前で本音を言わせることも避けたい接し方です。",
+itte:"「考えてからで大丈夫」と伝え、二人きりの落ち着いた場を用意してください。彼が選び抜いた言葉を受け止めるほど、深い話を少しずつ開くようになります。",
+word:"急がなくて大丈夫だよ",act:"返事を待てる姿勢を示し、彼の言葉を受け止める余白を作る。"},
+"RCWSB":{name:"深海の月クラゲ",kw:"控えめ・密着・言葉・ロマン・歩み寄る",
+honne:"表には出しにくいものの、内側では相手を強く想い、言葉の奥にロマンチックな気持ちを秘めるタイプです。近しい相手と静かな世界を共有することに安心します。違和感があるときも、静かな対話で心の奥を確かめたい傾向があります。",
+sign:"好きな音楽や本を共有したり、夜にぽつりと本音を送ったりします。気になることがあると、穏やかな言葉であなたの気持ちを尋ね、静かに関係を整えようとします。",
+ng:"彼の世界観を笑ったり、気持ちを強く言語化させたりすると距離を置きやすいです。感情の波をすぐに問題として扱うことも負担になります。",
+itte:"彼が共有した作品や言葉に感想を返し、静かな時間を一緒に味わってください。話し合いは短く穏やかに始めると、彼の本音が少しずつ見えてきます。",
+word:"今週もあなたの世界を大切にね",act:"彼の感性を肯定し、静かな対話のきっかけを一つ置く。"},
+"RCWSH":{name:"静海の月クラゲ",kw:"控えめ・密着・言葉・ロマン・抱えて整える",
+honne:"内側に豊かな感情を抱えながら、表向きは静かに過ごすタイプです。好きな相手との穏やかな世界を大切にし、心が揺れたときは一度深く潜るように気持ちを抱えて整理します。ロマンチックな想いほど、言葉にするまでに時間を使います。",
+sign:"作品や景色の共有、夜の短い本音など、静かな形で好意が表れます。すれ違ったあとは、気持ちが落ち着いてから、さりげない優しさや選んだ言葉で関係を戻そうとします。",
+ng:"静かな時間を「何か隠している」と疑ったり、本音を今すぐ説明するよう迫ったりすると心を閉ざしやすいです。彼の感性を現実的でないと否定することも避けたいところです。",
+itte:"無理に話させず、そばにいる安心感を伝えてください。彼が言葉を差し出したときは否定せず受け止めることで、深い信頼が静かに育ちます。",
+word:"無理に話さなくて大丈夫",act:"沈黙や間を否定せず、そばにいる安心感だけを伝える。"},
+"RCAPB":{name:"森の番人シカ",kw:"控えめ・密着・行動・現実・歩み寄る",
+honne:"言葉数は多くなくても、相手の近くで静かに支える誠実なタイプです。派手な表現より日々の行動を大切にし、生活の中で信頼を積み重ねます。違和感は早めに穏やかな対話で確かめ、関係を守りたい傾向があります。",
+sign:"体調や帰り道を気にかけたり、困る前に手を差し伸べたりします。問題があるときも静かに対処法を考え、必要な行動を取りながら気持ちを確かめようとします。",
+ng:"好意を試すためにわざと冷たくしたり、他の人と比較したりすると深く傷つきやすいです。彼の献身を当然視することも信頼を揺らします。",
+itte:"小さな気遣いに気づき、「いつもありがとう」と具体的に伝えてください。困りごとは早めに穏やかに共有すると、彼は安心して支える方法を選べます。",
+word:"今週も体に気をつけてね",act:"健康を気づかい、困りごとは穏やかに早めに共有する。"},
+"RCAPH":{name:"苔庭のシカ",kw:"控えめ・密着・行動・現実・抱えて整える",
+honne:"静かに相手を支え、行動で誠実さを示すタイプです。気持ちを言葉にするまでには時間を使い、すれ違いでも一度内側で整理してから向き合います。穏やかな生活の流れの中で、信頼をゆっくり育てたい傾向があります。",
+sign:"体調への気遣い、帰り道の心配、困る前の手助けなど、目立たない行動に好意が出ます。気まずい時間があっても、落ち着いてから実用的な行動で仲直りのきっかけを作ります。",
+ng:"考えている最中に気持ちを言わせようとしたり、好意を試す態度を取ったりすると傷つきやすいです。彼の献身を当たり前として扱うことも信頼を弱めます。",
+itte:"小さな行動への感謝を具体的に伝え、話し合いが必要なときは落ち着いた時間を約束してください。急がせない姿勢が、彼の静かな誠実さを引き出します。",
+word:"いつも静かに支えてくれてありがとう",act:"目立たない気遣いに感謝し、彼の考える時間を尊重する。"},
+"RCASB":{name:"月庭のウサギ",kw:"控えめ・密着・行動・ロマン・歩み寄る",
+honne:"気持ちを表に出すのは控えめでも、好きな相手には小さな行動で特別感を届けたいタイプです。近くで過ごす穏やかな時間と、ささやかなロマンを大切にします。違和感は早めに優しく確かめ、安心できる空気を取り戻したい傾向があります。",
+sign:"あなたの好きな飲み物を覚えていたり、季節のものをそっと渡したりします。気になることがあると、小さな会話の機会を作り、穏やかに気持ちを確かめようとします。",
+ng:"大勢の前で好意を公表するよう迫ったり、サプライズの大きさで気持ちを比べたりすると萎縮しやすいです。急な予定変更にも弱い面があります。",
+itte:"彼の小さな工夫に気づき、嬉しかった理由まで伝えてください。困りごとも柔らかい言葉で早めに共有すると、穏やかな反応が返ってきやすくなります。",
+word:"今週も小さな幸せがありますように",act:"優しい願いを送り、気になることも柔らかく確かめる。"},
+"RCASH":{name:"露庭のウサギ",kw:"控えめ・密着・行動・ロマン・抱えて整える",
+honne:"控えめで優しく、小さな行動に特別な気持ちを込めるタイプです。心が揺れたときは気持ちをそっと抱え、安心できる形に整えてから向き合います。穏やかな近さと季節感のあるロマンを大切にする傾向があります。",
+sign:"好きな飲み物や季節のものを覚えて渡すなど、あなたを思い出して選んだ行動が増えます。すれ違ったあとは、少し時間を置いてから、小さな贈り物や優しい行動で気持ちを示すことがあります。",
+ng:"人前で気持ちを公表させたり、考えている最中に返事を急かしたりすると萎縮しやすいです。彼の小さな工夫を見落とし続けることも、寂しさにつながります。",
+itte:"彼の心遣いに気づいた理由まで言葉にして返してください。話し合いは穏やかな場面で短く始めると、彼は安心して本音に近づけます。",
+word:"この前の心遣い、嬉しかったよ",act:"さりげない行動への感謝を伝え、返事を急かさない。"},
+"RFWPB":{name:"北極星のオオカミ",kw:"控えめ・自由・言葉・現実・歩み寄る",
+honne:"多くは語らず、自分のペースを守りながら大切な相手を見守るタイプです。言葉は少ないものの、重要な場面では核心を突く一言を選びます。違和感も早めに落ち着いて確かめ、現実的に整えたい傾向があります。",
+sign:"必要なときに的確な助言をしたり、あなたの決断を尊重しながら支えたりします。問題があるときは短く核心を伝え、感情的にならずに対処法を考えようとします。",
+ng:"感情的に詰め寄って即答を求めたり、私生活を細かく詮索したりすると距離を置きやすいです。彼の沈黙を罰のように扱うことも逆効果です。",
+itte:"用件と気持ちを分けて、落ち着いて伝えてください。話し合いでは結論を一つに絞ると、彼は信頼して大切な場面で本音を開きやすくなります。",
+word:"今週も自分の軸を大切にね",act:"彼の判断を尊重し、大事な話は要点を一つに絞って伝える。"},
+"RFWPH":{name:"雪原のオオカミ",kw:"控えめ・自由・言葉・現実・抱えて整える",
+honne:"自分の軸とペースを守り、言葉数を絞って大切なことを伝えるタイプです。すれ違いの場面では気持ちを深く抱え、十分に考えてから向き合います。現実的な判断を重んじ、静かな態度の奥に責任感を持つ傾向があります。",
+sign:"頻繁な連絡はなくても、困った場面では頼れる距離にいます。気持ちが整理できると、短くても核心のある言葉や確実な行動で信頼を示します。",
+ng:"考える時間を許さずに答えを求めたり、沈黙の理由を詮索したりすると心を閉ざしやすいです。彼のペースを軽く扱うことも避けたいところです。",
+itte:"話したいテーマを先に伝え、考える時間を確保してください。彼が口を開いたときは結論を急がず聞くことで、静かな信頼が深まります。",
+word:"必要なときは頼らせてね",act:"頻繁でなくても信頼が続いていると示し、考える時間を渡す。"},
+"RFWSB":{name:"夢見る港のカモメ",kw:"控えめ・自由・言葉・ロマン・歩み寄る",
+honne:"自分の時間を大切にしながら、心の中では豊かな物語や言葉を育てているタイプです。普段は静かでも、共鳴できる相手には夢や理想を少しずつ語ります。違和感も穏やかな会話で早めに確かめたい傾向があります。",
+sign:"心に残った文章や景色を共有したり、将来行ってみたい場所をぽつりと話したりします。気になることがあると、感性の合う話題から自然に本題へ近づくことがあります。",
+ng:"夢物語を現実性だけで否定したり、返信や会う頻度を細かく決めたりすると心が離れやすいです。彼の世界を管理しようとしないことが大切です。",
+itte:"彼が話した夢に具体的な感想を返し、「一緒に行けたら素敵だね」と軽く未来を重ねてください。気になることも穏やかな雰囲気で共有すると、共感が次の会話を呼びます。",
+word:"今週はどんな景色に出会えるかな",act:"彼の感性を開く挨拶をし、気になることも穏やかに共有する。"},
+"RFWSH":{name:"灯台のカモメ",kw:"控えめ・自由・言葉・ロマン・抱えて整える",
+honne:"自由な時間を守りながら、心の奥では豊かな物語を育てるタイプです。感情が揺れたときは一度気持ちを抱え、景色や言葉の中で整理します。静かな態度の奥に、大切な相手を遠くから見守りたい優しさがあります。",
+sign:"文章、景色、将来の夢など、感性に触れるものを共有します。すれ違ったあとは、少し間を置いてから、印象的な言葉や思い出の場所の話題で関係を温め直すことがあります。",
+ng:"考える時間を奪ったり、夢を現実的でないと切り捨てたりすると心が離れやすいです。会う頻度や返信を細かく決めることも負担になります。",
+itte:"彼の世界を尊重し、言葉が戻ってくるのを待ってください。共有された夢や景色に具体的な感想を返すことで、静かな共鳴が信頼へ変わります。",
+word:"また夢の続きを聞かせてね",act:"次の会話への扉を残し、彼が戻るペースを静かに待つ。"},
+"RFAPB":{name:"岩山のヤギ",kw:"控えめ・自由・行動・現実・歩み寄る",
+honne:"口数は少なく、自分の足場を大切にしながら、行動で責任を示すタイプです。恋愛でも現実的な安定を重視し、無理な背伸びより続けられる誠実さを選びます。問題は早めに具体的に確かめ、実務的に整えたい傾向があります。",
+sign:"約束したことを確実に果たしたり、あなたの生活に役立つ手助けをしたりします。違和感があるときは、短い確認と具体的な行動で、関係を元の安定した形へ戻そうとします。",
+ng:"気持ちを言葉で何度も確認したり、予定や行動を細かく変えさせようとしたりすると負担に感じやすいです。彼のペースを軽く扱うことも避けたいところです。",
+itte:"小さな約束を一緒に守り、彼の得意分野では素直に頼ってください。困りごとは要点を絞って早めに伝えると、信頼の実績が積み重なります。",
+word:"今週も一歩ずついこうね",act:"着実な歩みを肯定し、困りごとは要点を絞って早めに伝える。"},
+"RFAPH":{name:"高原のヤギ",kw:"控えめ・自由・行動・現実・抱えて整える",
+honne:"自分の足場と生活リズムを守り、行動で責任を示すタイプです。すれ違いの場面では気持ちを一度抱え、現実的な答えが見えてから向き合います。派手な言葉より、続けられる誠実さと安定を重んじる傾向があります。",
+sign:"約束を確実に果たし、生活に役立つ手助けを続けます。気まずさがあっても、気持ちが整理できると、具体的な行動や短い言葉で関係を整え直します。",
+ng:"考える前に気持ちを何度も確認したり、予定を細かく変えさせようとしたりすると負担に感じやすいです。沈黙を無関心と決めつけることも避けたい接し方です。",
+itte:"話し合いの時間を約束し、要点を具体的に伝えてください。小さな約束を守り合う実績が増えるほど、彼の中であなたの存在が確かなものになります。",
+word:"約束を守ってくれてありがとう",act:"小さな信頼の実績に感謝し、話し合いの時間を先に約束する。"},
+"RFASB":{name:"銀河を旅するキツネ",kw:"控えめ・自由・行動・ロマン・歩み寄る",
+honne:"普段は自由でつかみどころがなく見えても、心の中では特別な物語を大切にしているタイプです。気持ちを直接語るより、印象的な体験やさりげない行動で届けます。違和感も小さな接点から早めに確かめたい傾向があります。",
+sign:"珍しい場所や面白い体験に誘ったり、あなたのためだけに選んだものを渡したりします。気になることがあると、思い出や共通の話題を使って自然に気持ちを探ることがあります。",
+ng:"行動を逐一監視したり、予定を細かく固定したりすると逃げたくなりやすいです。彼の感性を現実的でないと切り捨てることも、心を閉ざすきっかけになります。",
+itte:"彼の提案する少し変わった体験に乗ってみて、楽しかった瞬間を言葉に残してください。気になることも体験の余韻の中で軽く共有すると、特別な信頼が育ちます。",
+word:"今週はどんな星に出会えるかな",act:"彼の好奇心をくすぐる挨拶をし、気になることは軽く共有する。"},
+"RFASH":{name:"彗星のキツネ",kw:"控えめ・自由・行動・ロマン・抱えて整える",
+honne:"自由で神秘的に見えますが、心の中では特別な物語と相手への想いを大切にしているタイプです。心が揺れたときは一度気持ちを抱えて旅をするように整理し、印象的な行動や選んだ言葉で本音を示す傾向があります。",
+sign:"珍しい体験への誘い、あなただけに選んだ贈り物、思い出を呼び起こす連絡などに好意が出ます。すれ違ったあとは、少し間を置いてから、特別な話題で関係を温め直そうとすることがあります。",
+ng:"行動を細かく監視したり、静かになった理由を何度も聞いたりすると距離を置きやすいです。彼の感性やタイミングを否定することも、心を閉ざすきっかけになります。",
+itte:"彼の自由と考える時間を尊重し、戻ってきたサインには喜びを言葉で返してください。落ち着いたあとに思い出を共有すると、特別な信頼が少しずつ深まります。",
+word:"また次の星で会おうね",act:"重くない約束と余韻を残し、彼が戻るタイミングを尊重する。"}
+};
+for (var k in TYPES2) { TYPES[k] = TYPES2[k];}
+
+var BANDS = [
+{ min:90, text:"呼吸が合いやすい組み合わせ。安心感を大切にしながら、二人の色を育てたい関係です。"},
+{ min:80, text:"自然体で近づきやすい組み合わせ。小さなすれ違いも話し合いで整えやすい関係です。"},
+{ min:70, text:"違いが刺激になる組み合わせ。相手の愛情表現に気づくほど深まりやすい関係です。"},
+{ min:60, text:"工夫しがいのある組み合わせ。距離感と言葉の使い方を合わせると心地よくなります。"},
+{ min:0, text:"ゆっくり理解を育てる組み合わせ。急がず、安心できる接点を増やすことが鍵です。"}
+];
+
+/* ---------- 状態 ---------- */
+var state = {
+mode: "he", /* he=彼の診断 / me=自分の診断 */
+idx: 0,
+answers: [], /* 選んだ文字の配列 */
+his: null, /* {code, scores:[{letter,count}...]} */
+mine: null,
+aisho: null, /* {pct, rows:[{label,pts}]} */
+certNo: ""
+};
+
+function $(id){ return document.getElementById(id);}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function show(id){
+var screens = ["scr-top","scr-type","scr-his","scr-quiz","scr-result"];
+for (var i=0;i<screens.length;i++){ $(screens[i]).classList.toggle("on", screens[i]===id);}
+window.scrollTo(0,0);
+}
+var toastTimer = null;
+function toast(msg){
+var t = $("toast"); t.textContent = msg; t.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ t.classList.remove("show");}, 2600);
+}
+
+/* ---------- 採点 ---------- */
+function scoreAnswers(answers){
+var counts = [];
+var i, ax;
+for (ax=0; ax<5; ax++){ var o = {}; o[AXES[ax].letters[0]] = 0; o[AXES[ax].letters[1]] = 0; counts.push(o);}
+for (i=0;i<answers.length;i++){ counts[QUESTIONS[i].axis][answers[i]]++;}
+var code = "", scores = [];
+for (ax=0; ax<5; ax++){
+var L0 = AXES[ax].letters[0], L1 = AXES[ax].letters[1];
+var win = counts[ax][L0] > counts[ax][L1]? L0: L1;
+code += win;
+scores.push({ letter: win, count: counts[ax][win], lose: 3 - counts[ax][win]});
+}
+return { code: code, scores: scores};
+}
+
+/* ---------- 赤い糸度 ---------- */
+function calcAisho(his, mine){
+var rows = [{ label:"基本点", pts:50, disp:"50"}];
+var total = 50, i;
+var matchCount = 0;
+for (i=0;i<5;i++){ if (his.scores[i].letter === mine.scores[i].letter) matchCount++;}
+if (matchCount > 0){ total += matchCount * 8; rows.push({ label:"同じ軸 ×" + matchCount + "（価値観の近さ）", pts: matchCount*8, disp:"+" + (matchCount*8)});}
+if (his.scores[0].letter!== mine.scores[0].letter){ total += 4; rows.push({ label:"本音の出し方が違う（気持ちを表しやすい側が橋渡し）", pts:4, disp:"+4"});}
+if (his.scores[2].letter === mine.scores[2].letter){ total += 3; rows.push({ label:"好きの届け方が同じ（愛情を受け取りやすい）", pts:3, disp:"+3"});}
+if (his.scores[3].letter!== mine.scores[3].letter){ total += 3; rows.push({ label:"恋の捉え方が違う（現実とときめきの補完）", pts:3, disp:"+3"});}
+if (his.scores[4].letter === mine.scores[4].letter){ total += 4; rows.push({ label:"すれ違いの整え方が同じ（戻り方が近い）", pts:4, disp:"+4"});}
+function bothStrong(s){ return s.count === 3;}
+if (his.scores[1].letter!== mine.scores[1].letter && bothStrong(his.scores[1]) && bothStrong(mine.scores[1])){ total -= 6; rows.push({ label:"心の距離が違い、二人とも傾向が強い", pts:-6, disp:"−6"});}
+if (his.scores[2].letter!== mine.scores[2].letter && bothStrong(his.scores[2]) && bothStrong(mine.scores[2])){ total -= 3; rows.push({ label:"好きの届け方が違い、二人とも傾向が強い", pts:-3, disp:"−3"});}
+if (his.scores[4].letter!== mine.scores[4].letter && bothStrong(his.scores[4]) && bothStrong(mine.scores[4])){ total -= 5; rows.push({ label:"すれ違いの整え方が違い、二人とも傾向が強い", pts:-5, disp:"−5"});}
+var pct = Math.max(52, Math.min(97, total));
+return { pct: pct, rows: rows};
+}
+function bandText(pct){ for (var i=0;i<BANDS.length;i++){ if (pct >= BANDS[i].min) return BANDS[i].text;} return "";}
+
+/* ---------- 診断書の描画 ---------- */
+function axisRowsHTML(result){
+var html = "";
+for (var i=0;i<5;i++){
+var s = result.scores[i];
+var meter = '<span class="meter"><i class="on"></i>' + (s.count>=2? '<i class="on"></i>': '<i></i>') + (s.count>=3? '<i class="on"></i>': '<i></i>') + '</span>';
+html += '<div class="axrow"><div class="ax">' + AXES[i].name + '</div>' +
+'<div class="rs">' + s.letter + ' ' + AXES[i].words[s.letter] + '</div>' +
+'<div class="st">' + meter + s.count + '対' + s.lose + '・' + (s.count===3? 'くっきり': 'やわらか') + '</div></div>';
+}
+return html;
+}
+function todayStr(){
+var d = new Date();
+return d.getFullYear() + "年" + (d.getMonth()+1) + "月" + d.getDate() + "日";
+}
+function certHTML(result, opts){
+var t = TYPES[result.code];
+var html = '<div class="frame"></div>' +
+'<div class="corner c-tl">✦</div><div class="corner c-tr">✦</div>' +
+'<div class="corner c-bl">✦</div><div class="corner c-br">✦</div>' +
+'<div class="brand2">彼 の 本 音 図 鑑</div>' +
+'<h2 class="ctitle">彼の本音タイプ診断書</h2>' +
+'<div class="trule"><span>✦ ☾ ✦</span></div>' +
+'<div class="meta"><span>診断書番号：<b>' + esc(opts.no) + '</b></span><span>発行日：<b>' + todayStr() + '</b></span></div>' +
+'<div class="type-block">' +
+'<div class="seal"><span class="s1">星瀬</span><span class="s2">ゆらり</span><span class="s3">鑑定印</span></div>' +
+'<div class="type-label">' + (opts.whoLabel || '彼 の タ イ プ') + '</div>' +
+'<div class="type-name">' + esc(t.name) + '</div>' +
+'<div class="type-code">' + result.code + '</div>' +
+'<div class="type-kw">' + esc(t.kw) + '</div>' +
+'</div>' +
+'<section><h3 class="sec">五つの軸の明細</h3>' + axisRowsHTML(result) + '</section>' +
+'<section><h3 class="sec">鑑定結果</h3><div class="prof">' +
+'<div class="item"><h4>彼の本音の特徴</h4><p>' + esc(t.honne) + '</p></div>' +
+'<div class="item"><h4>「好き」のサイン</h4><p>' + esc(t.sign) + '</p></div>' +
+'<div class="item"><h4>地雷・NGな接し方</h4><p>' + esc(t.ng) + '</p></div>' +
+'<div class="item"><h4>距離を縮める一手</h4><p>' + esc(t.itte) + '</p></div>' +
+'</div></section>';
+if (opts.aisho){
+var ht = TYPES[state.his.code], mt = TYPES[state.mine.code];
+html += '<section><h3 class="sec">二人の相性 ― 赤い糸度</h3><div class="aisho">' +
+'<div class="pair">彼：<b>' + esc(ht.name) + '</b>（' + state.his.code + '）<br />あなた：<b>' + esc(mt.name) + '</b>（' + state.mine.code + '）</div>' +
+'<div class="pct">' + opts.aisho.pct + '<small>％</small></div>' +
+'<div class="band">' + esc(bandText(opts.aisho.pct)) + '</div>' +
+'</div></section>';
+}
+html += '<section><h3 class="sec">今日の彼への一言</h3><div class="hitokoto">' +
+'<div class="q">「' + esc(t.word) + '」</div>' +
+'<div class="a">' + esc(t.act) + '</div>' +
+'</div></section>' +
+'<footer><div class="issuer"><div class="from">発行者<br /><b>赤い糸診断　星瀬ゆらり</b></div><div class="moon">☾</div></div>' +
+'<p class="cnote">※この診断はエンターテインメントです。結果は傾向の目安としてお楽しみください。｜ 彼の本音タイプ診断（15問・5軸・32タイプ）</p></footer>';
+return html;
+}
+
+/* ---------- 質問フロー ---------- */
+function startQuiz(mode){
+state.mode = mode;
+state.idx = 0;
+state.answers = [];
+$("q-who").textContent = mode === "he"? "ステップ1：彼 の 診 断": "ステップ2：あ な た の 診 断";
+renderQuestion();
+show("scr-quiz");
+}
+function renderQuestion(){
+var q = QUESTIONS[state.idx];
+var v = state.mode === "he"? q.he: q.me;
+$("q-num").textContent = state.idx + 1;
+$("q-bar").style.width = ((state.idx + 1) / 15 * 100) + "%";
+$("q-text").textContent = v.q;
+$("q-a-text").textContent = v.A;
+$("q-b-text").textContent = v.B;
+$("q-back").disabled = state.idx === 0;
+$("q-a").classList.remove("picked");
+$("q-b").classList.remove("picked");
+}
+var advancing = false;
+function choose(which){
+if (advancing) return;
+advancing = true;
+var q = QUESTIONS[state.idx];
+var letter = which === "A"? q.a: q.b;
+state.answers[state.idx] = letter;
+$(which === "A"? "q-a": "q-b").classList.add("picked");
+setTimeout(function(){
+advancing = false;
+state.idx++;
+if (state.idx < 15){ renderQuestion();}
+else { finishQuiz();}
+}, 240);
+}
+function finishQuiz(){
+var result = scoreAnswers(state.answers.slice(0,15));
+if (state.mode === "he"){
+state.his = result;
+state.mine = null;
+state.aisho = null;
+var d = new Date();
+var rnd = Math.floor(1000 + Math.random() * 9000);
+state.certNo = "No." + d.getFullYear() + ("0"+(d.getMonth()+1)).slice(-2) + ("0"+d.getDate()).slice(-2) + "-" + result.code + "-" + rnd;
+renderHisReveal();
+show("scr-his");
+} else {
+state.mine = result;
+if (state.his){
+state.aisho = calcAisho(state.his, state.mine);
+renderResult();
+show("scr-result");
+$("cert").scrollIntoView({ behavior:"smooth", block:"start"});
+} else {
+/* 自分だけ先に診断した場合：自分の結果を診断書として表示し、彼の診断へ誘導 */
+state.his = result;
+var d2 = new Date();
+var rnd2 = Math.floor(1000 + Math.random() * 9000);
+state.certNo = "No." + d2.getFullYear() + ("0"+(d2.getMonth()+1)).slice(-2) + ("0"+d2.getDate()).slice(-2) + "-" + result.code + "-" + rnd2;
+renderResult();
+show("scr-result");
+}
+}
+}
+
+/* ---------- ステップ1結果：彼のタイプ判明 ---------- */
+function renderHisReveal(){
+var t = TYPES[state.his.code];
+$("rv-name").textContent = t.name;
+$("rv-code").textContent = state.his.code;
+$("rv-kw").textContent = t.kw;
+$("rv-text").textContent = t.honne;
+}
+
+/* ---------- 相性の読み解き ---------- */
+function readingNotes(his, mine){
+var notes = [];
+var sameNames = [];
+for (var i=0;i<5;i++){ if (his.scores[i].letter === mine.scores[i].letter) sameNames.push("「" + AXES[i].name + "」"); }
+if (sameNames.length){ notes.push(sameNames.join("") + "が同じ二人です。価値観やペースの土台が近く、安心感を育てやすい組み合わせです。"); }
+if (his.scores[0].letter !== mine.scores[0].letter){ notes.push("本音の出し方が違う二人です。気持ちを言葉にしやすい側が橋渡し役になると、もう一方の静かな本音も少しずつ見えてきます。"); }
+if (his.scores[1].letter !== mine.scores[1].letter){ notes.push("心の距離の心地よさが違う二人です。一緒の時間と一人の時間、どちらの希望も言葉にしてすり合わせることが鍵になります。"); }
+if (his.scores[2].letter === mine.scores[2].letter){ notes.push("好きの届け方が同じなので、愛情の表現が相手に届きやすく、受け取りやすい組み合わせです。"); }
+else { notes.push("好きの届け方が違う二人です。言葉で伝える「好き」と、行動で示す気遣い。形が違うだけでどちらも愛情表現だと気づくほど、二人の距離は深まります。"); }
+if (his.scores[3].letter !== mine.scores[3].letter){ notes.push("恋の捉え方が違う二人です。現実的な安心感と、ときめきや特別感。補い合えると、堅実さと新鮮さの両方を持てる関係になります。"); }
+if (his.scores[4].letter === mine.scores[4].letter){ notes.push("すれ違いの整え方が同じなので、気まずくなったときの戻り方が近く、修復のペースが合いやすい組み合わせです。"); }
+else { notes.push("すれ違いの整え方が違う二人です。一方は「話したいタイミング」、もう一方は「話せるようになるまでの時間」。その違いを理解できれば、すれ違いを深めずに関係を整えられます。"); }
+return notes;
+}
+
+/* ---------- 相性診断書の描画 ---------- */
+function certPairHTML(){
+var ht = TYPES[state.his.code], mt = TYPES[state.mine.code];
+var html = '<div class="frame"></div>' +
+'<div class="corner c-tl">✦</div><div class="corner c-tr">✦</div>' +
+'<div class="corner c-bl">✦</div><div class="corner c-br">✦</div>' +
+'<div class="brand2">彼 の 本 音 図 鑑</div>' +
+'<h2 class="ctitle">彼と私の相性診断書</h2>' +
+'<div class="trule"><span>✦ ☾ ✦</span></div>' +
+'<div class="meta"><span>診断書番号：<b>' + esc(state.certNo) + '</b></span><span>発行日：<b>' + todayStr() + '</b></span></div>' +
+'<div class="type-block">' +
+'<div class="seal"><span class="s1">星瀬</span><span class="s2">ゆらり</span><span class="s3">鑑定印</span></div>' +
+'<div class="type-label">彼 の タ イ プ</div>' +
+'<div class="type-name">' + esc(ht.name) + '</div>' +
+'<div class="type-code">' + state.his.code + '</div>' +
+'<div class="type-kw">' + esc(ht.kw) + '</div>' +
+'</div>' +
+'<div class="type-block">' +
+'<div class="type-label">あ な た の タ イ プ</div>' +
+'<div class="type-name">' + esc(mt.name) + '</div>' +
+'<div class="type-code">' + state.mine.code + '</div>' +
+'<div class="type-kw">' + esc(mt.kw) + '</div>' +
+'</div>' +
+'<section><h3 class="sec">二人の相性 ― 赤い糸度</h3><div class="aisho">' +
+'<div class="pct">' + state.aisho.pct + '<small>％</small></div>' +
+'<div class="band">' + esc(bandText(state.aisho.pct)) + '</div>' +
+'</div></section>' +
+'<section><h3 class="sec">五つの軸の一致・違い</h3>';
+for (var i=0;i<5;i++){
+var hs = state.his.scores[i], ms = state.mine.scores[i];
+var same = hs.letter === ms.letter;
+html += '<div class="axcmp"><div class="ax">' + AXES[i].name + '</div>' +
+'<div class="vs">彼：<b>' + hs.letter + ' ' + AXES[i].words[hs.letter] + '</b> ⇔ あなた：<b>' + ms.letter + ' ' + AXES[i].words[ms.letter] + '</b></div>' +
+'<span class="badge ' + (same ? 'same' : 'diff') + '">' + (same ? '一致' : '違い') + '</span></div>';
+}
+html += '</section>' +
+'<section><h3 class="sec">相性の読み解き</h3><div class="prof">';
+var notes = readingNotes(state.his, state.mine);
+for (var n=0;n<notes.length;n++){ html += '<div class="item"><p>' + esc(notes[n]) + '</p></div>'; }
+html += '</div></section>' +
+'<section><h3 class="sec">彼の鑑定結果</h3><div class="prof">' +
+'<div class="item"><h4>彼の本音の特徴</h4><p>' + esc(ht.honne) + '</p></div>' +
+'<div class="item"><h4>「好き」のサイン</h4><p>' + esc(ht.sign) + '</p></div>' +
+'<div class="item"><h4>地雷・NGな接し方</h4><p>' + esc(ht.ng) + '</p></div>' +
+'<div class="item"><h4>距離を縮める一手</h4><p>' + esc(ht.itte) + '</p></div>' +
+'</div></section>' +
+'<section><h3 class="sec">今日の彼への一言</h3><div class="hitokoto">' +
+'<div class="q">「' + esc(ht.word) + '」</div>' +
+'<div class="a">' + esc(ht.act) + '</div>' +
+'</div></section>' +
+'<footer><div class="issuer"><div class="from">発行者<br /><b>赤い糸診断　星瀬ゆらり</b></div><div class="moon">☾</div></div>' +
+'<p class="cnote">※この診断はエンターテインメントです。結果は傾向の目安としてお楽しみください。｜ 彼と私の相性診断（15問×2人・5軸・32タイプ）</p></footer>';
+return html;
+}
+
+/* ---------- 結果画面 ---------- */
+function renderResult(){
+if (state.aisho && state.mine){ $("cert").innerHTML = certPairHTML(); }
+else { $("cert").innerHTML = certHTML(state.his, { no: state.certNo }); }
+var detail = $("aisho-detail");
+if (state.aisho){
+$("self-cta").style.display = "none";
+$("pr-block").style.display = "";
+var rowsHtml = "";
+for (var i=0;i<state.aisho.rows.length;i++){
+var r = state.aisho.rows[i];
+var cls = r.pts > 0? "r plus": (r.pts < 0? "r minus": "r");
+rowsHtml += '<div class="bd-row"><span class="l">' + esc(r.label) + '</span><span class="' + cls + '">' + r.disp + '</span></div>';
+}
+rowsHtml += '<div class="bd-row"><span class="l"><b>赤い糸度（52〜97％の範囲に調整）</b></span><span class="r plus">' + state.aisho.pct + '％</span></div>';
+detail.innerHTML = '<div class="breakdown"><h3>赤い糸度の内訳</h3>' + rowsHtml +
+'<p class="guide">赤い糸度は、二人の運命を決める点数ではありません。合いやすい場所を知って、すれ違いやすい場所では少しだけ歩み寄るための地図です。数字よりも、結果の中にある「彼の心地よさ」と「あなたの心地よさ」を一緒に見てみてくださいね。</p></div>';
+} else {
+$("self-cta").style.display = "";
+$("pr-block").style.display = "none";
+detail.innerHTML = "";
+}
+}
+
+/* ---------- シェア ---------- */
+function shareText(){
+var t = TYPES[state.his.code];
+var s;
+if (state.aisho && state.mine){
+var mt = TYPES[state.mine.code];
+s = "【彼と私の相性診断】彼『" + t.name + "（" + state.his.code + "）』× 私『" + mt.name + "（" + state.mine.code + "）』、二人の赤い糸度は" + state.aisho.pct + "％でした💞";
+s += "\nあなたも彼との相性を診断してみてね。15の質問×2人分で相性診断書が発行されます。\n" + DIAG_URL + "\n#彼と私の相性診断 #赤い糸度 #赤い糸診断 #恋愛占い";
+} else {
+s = "【彼の本音タイプ診断】彼は『" + t.name + "（" + state.his.code + "）』タイプでした🔮";
+s += "\n自分のタイプと合わせると二人の相性「赤い糸度」も分かります。あなたも診断してみてね。\n" + DIAG_URL + "\n#彼の本音タイプ診断 #赤い糸診断 #恋愛占い";
+}
+return s;
+}
+function certImageBlob(cb){
+if (typeof html2canvas === "undefined"){ toast("画像の生成に失敗しました。通信環境をご確認ください"); return;}
+toast("診断書の画像を作成しています…");
+html2canvas($("cert"), { scale: 2, backgroundColor: "#1a0b30", logging: false}).then(function(canvas){
+canvas.toBlob(function(blob){ cb(blob, canvas);}, "image/png");
+}).catch(function(){ toast("画像の生成に失敗しました");});
+}
+function downloadBlob(blob, name){
+var url = URL.createObjectURL(blob);
+var a = document.createElement("a");
+a.href = url; a.download = name;
+document.body.appendChild(a); a.click();
+setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url);}, 400);
+}
+
+/* ---------- 図鑑 ---------- */
+function buildZukan(){
+var html = "";
+for (var code in TYPES){
+html += '<button data-code="' + code + '"><div class="zn">' + esc(TYPES[code].name) + '</div><div class="zc">' + code + '</div></button>';
+}
+$("zukan").innerHTML = html;
+var btns = $("zukan").querySelectorAll("button");
+for (var i=0;i<btns.length;i++){
+btns[i].addEventListener("click", function(){
+var code = this.getAttribute("data-code");
+var fake = { code: code, scores: []};
+for (var ax=0; ax<5; ax++){ fake.scores.push({ letter: code.charAt(ax), count: 2, lose: 1});}
+$("type-cert").innerHTML = certHTML(fake, { no: "図鑑", whoLabel: "タ イ プ 図 鑑"});
+show("scr-type");
+});
+}
+}
+
+/* ---------- イベント ---------- */
+$("btn-start").addEventListener("click", function(){ startQuiz("he");});
+$("btn-to-self").addEventListener("click", function(){ startQuiz("me");});
+$("btn-his-only").addEventListener("click", function(){ renderResult(); show("scr-result");});
+$("btn-self").addEventListener("click", function(){ startQuiz("me");});
+$("btn-type-back").addEventListener("click", function(){ show("scr-top");});
+$("q-a").addEventListener("click", function(){ choose("A");});
+$("q-b").addEventListener("click", function(){ choose("B");});
+$("q-back").addEventListener("click", function(){
+if (state.idx > 0){ state.idx--; renderQuestion();}
+});
+$("btn-again").addEventListener("click", function(){
+state.his = null; state.mine = null; state.aisho = null;
+show("scr-top");
+});
+$("btn-save").addEventListener("click", function(){
+certImageBlob(function(blob){
+if (blob){ downloadBlob(blob, state.aisho ? "彼と私の相性診断書.png" : "彼の本音タイプ診断書_" + state.his.code + ".png"); toast("診断書の画像を保存しました");}
+});
+});
+$("btn-share").addEventListener("click", function(){
+var text = shareText();
+if (navigator.share){
+certImageBlob(function(blob){
+var nav = { title: "彼と私の相性診断", text: text, url: DIAG_URL};
+if (blob && navigator.canShare){
+var file = new File([blob], "診断書.png", { type: "image/png"});
+var withFile = { title: nav.title, text: text, url: DIAG_URL, files: [file]};
+if (navigator.canShare(withFile)){ nav = withFile;}
+}
+navigator.share(nav).catch(function(){});
+});
+} else {
+window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text), "_blank");
+}
+});
+$("btn-x").addEventListener("click", function(){
+window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText()), "_blank");
+});
+$("btn-line").addEventListener("click", function(){
+window.open("https://social-plugins.line.me/lineit/share?text=" + encodeURIComponent(shareText()), "_blank");
+});
+$("btn-copy").addEventListener("click", function(){
+var text = shareText();
+function done(){ toast("結果テキストをコピーしました");}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done();});
+} else { fallbackCopy(text); done();}
+});
+function fallbackCopy(text){
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy");} catch(e){}
+document.body.removeChild(ta);
+}
+
+buildZukan();
+</script>
+</body>
+</html>
