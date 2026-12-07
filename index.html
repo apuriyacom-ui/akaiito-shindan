@@ -276,7 +276,7 @@
 
       <!-- ===== トップ ===== -->
       <div class="screen on" id="scr-top">
-        <div class="brand">彼 の 本 音 図 鑑</div>
+        <div class="brand">赤 い 糸 診 断</div>
         <h1 class="hero">彼と私の<br />相性診断</h1>
         <p style="text-align:center;font-family:'Shippori Mincho B1',serif;color:var(--gold-l);letter-spacing:.14em;font-size:clamp(14px,4.2vw,18px);margin:8px 0 0;">〜 彼の本音タイプで読む「赤い糸度」 〜</p>
         <div class="rule"><span>✦ ☾ ✦</span></div>
@@ -284,6 +284,7 @@
           まず彼のタイプを診断して、次に自分のタイプと合わせると、<br />
           二人の相性「赤い糸度」が分かります。
         </p>
+        <p id="diag-counter" style="display:none;text-align:center;font-family:'Shippori Mincho B1',serif;color:var(--gold-l);letter-spacing:.08em;font-size:clamp(13px,3.8vw,16px);margin:10px 0 0;">これまで <span id="diag-count" style="font-size:1.35em;color:#fff;">0</span> 人が診断しました</p>
 
         <div class="flow">
           <div class="step">
@@ -409,6 +410,30 @@
     <script>
     "use strict";
     var DIAG_URL = "https://apuriyacom-ui.github.io/akaiito-shindan/";
+    var COUNTER_URL = "https://script.google.com/macros/s/AKfycbzfWRmfeoJbm6TMak0xx53SNTWUeNH25M2UW6SR2-QzXskx6Q36RsxU0KnEc8p2H8RJ/exec";
+    function showDiagCount(n){
+      var w = document.getElementById("diag-counter"), c = document.getElementById("diag-count");
+      if (w && c && typeof n === "number" && isFinite(n)) { c.textContent = n.toLocaleString("ja-JP"); w.style.display = ""; }
+    }
+    function fetchDiagCount(){
+      try {
+        fetch(COUNTER_URL, { method: "GET" })
+          .then(function(r){ return r.json(); })
+          .then(function(j){ if (j && typeof j.count === "number") showDiagCount(j.count); })
+          .catch(function(){});
+      } catch (e) {}
+    }
+    function countUpDiagnosis(){
+      if (window.__diagCounted) return;
+      window.__diagCounted = true;
+      try {
+        fetch(COUNTER_URL + "?action=up", { method: "GET" })
+          .then(function(r){ return r.json(); })
+          .then(function(j){ if (j && typeof j.count === "number") showDiagCount(j.count); })
+          .catch(function(){});
+      } catch (e) {}
+    }
+    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", fetchDiagCount); } else { fetchDiagCount(); }
 
     /* 5つの軸：letters[0]=A側の選択肢が指す傾向 */
     var AXES = [
@@ -844,6 +869,7 @@ show("scr-his");
 state.mine = result;
 if (state.his){
 state.aisho = calcAisho(state.his, state.mine);
+countUpDiagnosis();
 renderResult();
 show("scr-result");
 $("cert").scrollIntoView({ behavior:"smooth", block:"start"});
